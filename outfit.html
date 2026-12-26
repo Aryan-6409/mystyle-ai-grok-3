@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080706">
+<title>Outfit Studio | MyStyle AI</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.page{width:min(1100px,92%);margin:0 auto;padding:1.2rem 0 3rem}
+.builder{display:grid;grid-template-columns:1.1fr .9fr;gap:1.4rem;align-items:start}
+.preview-box,.controls{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem}
+.preview-box h2,.controls h2{color:var(--gold2);font-size:1.25rem;margin-bottom:.3rem}
+.preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1rem}
+.preview-empty{grid-column:1/-1;min-height:240px;display:grid;place-items:center;text-align:center;padding:1.2rem;color:var(--dim);border:1.5px dashed var(--border2);border-radius:10px;background:var(--bg2)}
+.preview-item{background:var(--bg2);border-radius:8px;overflow:hidden;border:1px solid var(--border)}
+.preview-item img{width:100%;height:150px;object-fit:cover}
+.preview-item h3{padding:.5rem .6rem .1rem;font-size:.82rem;color:var(--cream)}
+.preview-item p{padding:0 .6rem .6rem;color:var(--gold3);font-size:.68rem;text-transform:uppercase}
+@media(max-width:800px){.builder{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a href="index.html" class="logo">MyStyle<span>AI</span></a>
+  <nav class="nav-links">
+    <a href="index.html">Home</a><a href="wardrobe.html">Wardrobe</a>
+    <a href="outfit.html" class="active">Studio</a><a href="model.html">Model</a>
+    <a href="ai-tryon.html">Try-On</a><a href="body-profile.html">Profile</a><a href="saved.html">Saved</a>
+  </nav>
+  <button class="menu-btn" id="menuBtn"><span></span><span></span><span></span></button>
+</header>
+<div class="mobile-nav" id="mobileNav">
+  <button class="close" id="closeMenu">✕</button>
+  <a href="index.html">Home</a><a href="wardrobe.html">Wardrobe</a><a href="outfit.html">Studio</a>
+  <a href="model.html">Model</a><a href="ai-tryon.html">Try-On</a><a href="body-profile.html">Profile</a><a href="saved.html">Saved</a>
+</div>
+
+<main class="page">
+  <div class="ph"><span class="eyebrow">Atelier</span><h1>Outfit <span>Studio</span></h1><p>Mix your pieces into complete looks.</p></div>
+
+  <div class="builder">
+    <div class="preview-box">
+      <h2>Your Outfit</h2>
+      <p class="muted">Selected pieces appear here.</p>
+      <div id="preview" class="preview-grid"><div class="preview-empty">Select pieces to build your look</div></div>
+    </div>
+    <div class="controls">
+      <h2>Build the look</h2>
+      <p class="muted">Choose from your wardrobe.</p>
+      <label>Look name</label><input id="oName" placeholder="e.g. Quiet Monday">
+      <label>Top</label><select id="sel-top"><option value="">Choose…</option></select>
+      <label>Bottom</label><select id="sel-bottom"><option value="">Choose…</option></select>
+      <label>Shoes</label><select id="sel-shoes"><option value="">Choose…</option></select>
+      <label>Accessory</label><select id="sel-accessory"><option value="">Choose…</option></select>
+      <button class="btn btn-p" style="width:100%;margin-top:1rem" id="saveBtn">Save This Outfit</button>
+    </div>
+  </div>
+
+  <div style="margin-top:3rem">
+    <h2 style="color:var(--cream);margin-bottom:.3rem">My Created Outfits</h2>
+    <p class="muted" style="margin-bottom:1.2rem">Your saved combinations.</p>
+    <div class="g3" id="savedGrid"></div>
+  </div>
+</main>
+
+<footer><a href="index.html" class="logo">MyStyle<span>AI</span></a><p>Your style. Your rules.</p><small>© 2026 MyStyle AI</small></footer>
+<script src="js/storage.js"></script><script src="js/app.js"></script><script src="js/outfit.js"></script>
+</body>
+</html>
